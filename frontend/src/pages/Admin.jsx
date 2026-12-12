@@ -4,22 +4,18 @@ import LoginForm from '../components/LoginForm';
 import Dashboard from '../components/Dashboard';
 
 const Admin = () => {
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [isAuthenticated, setIsAuthenticated] = useState(() => !!sessionStorage.getItem('adminToken'));
 
   useEffect(() => {
-    document.title = "Admin | Vishwakarma Wood Art";
-    const token = sessionStorage.getItem('adminToken');
-    if (token) {
-      setIsAuthenticated(true);
-    }
+    document.title = 'Admin | Vishwakarma Wood Art';
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-background py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen flex flex-col items-center justify-center bg-[#F8FAFC] py-12 px-4 sm:px-6 lg:px-8">
       <div className="w-full max-w-4xl mb-4 flex justify-start">
-        <Link 
-          to="/" 
-          className="text-sm font-semibold text-text-muted hover:text-primary transition-colors flex items-center gap-1.5 px-3 py-1.5 rounded-lg hover:bg-primary/5 border border-primary/10"
+        <Link
+          to="/"
+          className="text-xs font-semibold text-[#64748B] hover:text-[#0F172A] bg-white transition-colors inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#E2E8F0] shadow-xs"
         >
           ← Back to Store
         </Link>

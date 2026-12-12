@@ -16,9 +16,9 @@ const LoginForm = ({ setAuth }) => {
       const trimmedUser = username.trim();
       const trimmedPass = password.trim();
 
-      const { data } = await axios.post('/api/auth/login', { 
-        username: trimmedUser, 
-        password: trimmedPass 
+      const { data } = await axios.post('/api/auth/login', {
+        username: trimmedUser,
+        password: trimmedPass
       });
 
       if (data && data.token) {
@@ -43,20 +43,29 @@ const LoginForm = ({ setAuth }) => {
   };
 
   return (
-    <div className="max-w-md w-full bg-background border border-primary/10 shadow-xl rounded-[2rem] p-8 space-y-6">
-      <h2 className="text-3xl font-heading font-extrabold text-center text-primary">Admin Login</h2>
+    <div className="max-w-md w-full bg-white border border-[#E2E8F0] shadow-sm rounded-2xl p-8 space-y-6">
+      <div className="text-center space-y-1">
+        <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#F1F5F9] border border-[#E2E8F0] text-[11px] font-semibold text-[#64748B]">
+          Vishwakarma Wood Art
+        </span>
+        <h2 className="text-2xl font-bold text-[#0F172A]">Admin Portal Login</h2>
+      </div>
+
       {error && (
         <div className="text-red-600 text-center text-sm bg-red-50 p-3 rounded-xl border border-red-200">
           {error}
         </div>
       )}
+
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider text-text-muted mb-1">Username</label>
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[#64748B] mb-1.5">
+            Username
+          </label>
           <input
             type="text"
             autoComplete="username"
-            className="mt-1 block w-full bg-background border-primary/20 rounded-xl shadow-sm focus:border-accent focus:ring-accent text-sm p-3 border outline-none transition-all duration-300"
+            className="block w-full bg-[#F8FAFC] border-[#E2E8F0] rounded-xl focus:bg-white focus:border-[#D97706] text-sm p-3 border outline-none transition-colors text-[#0F172A]"
             value={username}
             onChange={(e) => setUsername(e.target.value)}
             required
@@ -64,11 +73,13 @@ const LoginForm = ({ setAuth }) => {
           />
         </div>
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider text-text-muted mb-1">Password</label>
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[#64748B] mb-1.5">
+            Password
+          </label>
           <input
             type="password"
             autoComplete="current-password"
-            className="mt-1 block w-full bg-background border-primary/20 rounded-xl shadow-sm focus:border-accent focus:ring-accent text-sm p-3 border outline-none transition-all duration-300"
+            className="block w-full bg-[#F8FAFC] border-[#E2E8F0] rounded-xl focus:bg-white focus:border-[#D97706] text-sm p-3 border outline-none transition-colors text-[#0F172A]"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
@@ -78,8 +89,8 @@ const LoginForm = ({ setAuth }) => {
         <button
           type="submit"
           disabled={loading}
-          className={`w-full flex justify-center py-3.5 px-4 rounded-xl shadow-sm text-sm font-bold text-primary transition-all duration-300 uppercase tracking-wider cursor-pointer ${
-            loading ? 'bg-accent/60 cursor-not-allowed' : 'bg-accent hover:bg-accent/90'
+          className={`w-full flex justify-center py-3 px-4 rounded-xl shadow-sm text-sm font-semibold text-white transition-colors cursor-pointer ${
+            loading ? 'bg-slate-400 cursor-not-allowed' : 'bg-[#1E293B] hover:bg-[#0F172A]'
           }`}
         >
           {loading ? 'Signing In...' : 'Sign In'}
